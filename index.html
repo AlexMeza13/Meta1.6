@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Revisiones Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="connection-status" class="status-bubble">Detectando conexión...</div>
+
+    <main class="container">
+        <header>
+            <h1>Revisión de Artículos</h1>
+            <p>Panel de control para revisores y editores</p>
+        </header>
+
+        <section class="card">
+            <form id="review-form">
+                <div class="form-group">
+                    <label for="rating">Calificación Decimal (0 - 10):</label>
+                    <input type="number" id="rating" step="0.1" placeholder="Ej: 9.2" required>
+                    <span id="rating-error" class="error-text"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Comentarios Técnicos:</label>
+                    <textarea id="comments" rows="4" placeholder="Escribe el veredicto para el autor..." required></textarea>
+                </div>
+
+                <button type="submit" id="btn-submit">Enviar Veredicto</button>
+            </form>
+        </section>
+
+        <section class="history-section">
+            <div class="history-header">
+                <h2>Historial de Actividad</h2>
+                <button id="btn-clear-all" class="btn-danger-outline">Limpiar Todo</button>
+            </div>
+            
+            <div id="empty-state" class="hidden">No hay envíos registrados.</div>
+            <ul id="submission-list"></ul>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
